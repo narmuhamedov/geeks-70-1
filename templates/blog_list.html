@@ -1,11 +1,15 @@
 <h1>Список Блогов Мемов</h1>
 
 <ul>
+    <a href="/create_blog/">Добавить блог</a>
 {% for i in blog_list %}
     <li>
         <h2>{{ i.title }}</h2>  
         <img src="{{ i.image.url }}" alt="" width="300" height="250">
+        <br>
         <a href="/blog_mem/{{ i.id }}/">Подробнее</a>    
+        <a href="/blog_mem/{{ i.id }}/update/">Изменить</a>
+        <a href="/blog_mem/{{ i.id }}/delete/">Удалить</a>
     </li>
 {% endfor %}
 </ul>

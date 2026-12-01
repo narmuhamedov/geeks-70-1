@@ -20,16 +20,22 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 
-from blog.views import hello_world_view, about_me_view, blog_mem_view, blog_mem_detail_view
+from blog.views import hello_world_view, about_me_view, blog_mem_view, blog_mem_detail_view, create_blog_view, update_blog_view, delete_blog_view
 from cars.views import car_list_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('hello_world/', hello_world_view),
     path('about_me/', about_me_view),
+   
     path('blog_mem/', blog_mem_view),
     path('blog_mem/<int:id>/', blog_mem_detail_view),
+    path('blog_mem/<int:id>/update/', update_blog_view),
+    path('blog_mem/<int:id>/delete/', delete_blog_view),
+    
     path('cars_list/', car_list_view),
+    
+    path('create_blog/', create_blog_view),
 
 ]
 
