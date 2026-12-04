@@ -23,6 +23,9 @@ from django.conf.urls.static import static
 from blog.views import hello_world_view, about_me_view, blog_mem_view, blog_mem_detail_view, create_blog_view, update_blog_view, delete_blog_view
 from cars.views import car_list_view
 
+from users.views import register_view, auth_login_view, auth_logout_view, profile_view
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('hello_world/', hello_world_view),
@@ -36,6 +39,11 @@ urlpatterns = [
     path('cars_list/', car_list_view),
     
     path('create_blog/', create_blog_view),
+
+    path('register/', register_view),
+    path('login/', auth_login_view),
+    path('logout/', auth_logout_view),
+    path('profile/', profile_view),
 
 ]
 
