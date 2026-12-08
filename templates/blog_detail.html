@@ -1,22 +1,62 @@
-<h1>{{ blog_id.title }}</h1>
-<img src="{{ blog_id.image_2.url }}" alt="" width="340" height="250">
-<img src="{{ blog_id.image.url }}" alt="" width="340" height="250">
+{% load static %}
+{% include 'layouts/header.html' %}
+<link rel="stylesheet" href="{% static 'css/blog_list.css' %}">
 
+<section class="blog-detail">
+    <div class="blog-detail-container">
 
-{% if blog_id.descripiton %}
-    <p>{{ blog_id.descripiton }}</p>
-{% else %}
-    <p>Описание еще не добавлено.....</p>
-{% endif %}
+        <!-- Заголовок -->
+        <h1 class="detail-title">{{ blog_id.title }}</h1>
 
+        <!-- Мета-информация -->
+        <div class="detail-meta">
+            <span class="meta-genre">🏷️ Жанр: {{ blog_id.genre }}</span>
+            <span class="meta-date">📅 {{ blog_id.created_at|date:"d.m.Y H:i" }}</span>
+             <span class="meta-date">👀 {{ blog_id.views }}</span>
+        </div>
 
-<p>Жанр:{{ blog_id.genre }}</p>
+        <!-- Галерея изображений -->
+        <div class="detail-gallery">
+            {% if blog_id.image_2 %}
+            <div class="gallery-item">
+                <img src="{{ blog_id.image_2.url }}" alt="{{ blog_id.title }}">
+            </div>
+            {% endif %}
+            {% if blog_id.image %}
+            <div class="gallery-item">
+                <img src="{{ blog_id.image.url }}" alt="{{ blog_id.title }}">
+            </div>
+            {% endif %}
+        </div>
 
-{% if blog_id.video_url %}
-    <a href="{{ blog_id.video_url }}">{{ blog_id.video_url }}</a>
-{% else %}
-    <p>Видео еще не добавлено....</p>
+        <!-- Описание -->
+        <div class="detail-description">
+            <h2>Описание</h2>
+            {% if blog_id.descripiton %}
+                <p>{{ blog_id.descripiton }}</p>
+            {% else %}
+                <p class="empty-text">Описание еще не добавлено.....</p>
+            {% endif %}
+        </div>
 
-{% endif %}
+        <!-- Видео -->
+        <div class="detail-video">
+            <h2>Видео</h2>
+            {% if blog_id.video_url %}
+                <a href="{{ blog_id.video_url }}" target="_blank" class="video-link">
+                    ▶ Смотреть видео: {{ blog_id.video_url }}
+                </a>
+            {% else %}
+                <p class="empty-text">Видео еще не добавлено....</p>
+            {% endif %}
+        </div>
 
-<p>{{ blog_id.created_at }}</p>
+        <!-- Кнопка назад -->
+        <div class="detail-back">
+            <a href="{% url 'mem' %}" class="btn-back">← Назад к списку</a>
+        </div>
+
+    </div>
+</section>
+
+{% include 'layouts/footer.html' %}

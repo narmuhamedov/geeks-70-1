@@ -1,15 +1,95 @@
-<h1>Список Блогов Мемов</h1>
+{% load static %}
+{% include 'layouts/header.html' %}
+<link rel="stylesheet" href="{% static 'css/blog_list.css' %}">
 
-<ul>
-    <a href="/create_blog/">Добавить блог</a>
-{% for i in blog_list %}
-    <li>
-        <h2>{{ i.title }}</h2>  
-        <img src="{{ i.image.url }}" alt="" width="300" height="250">
-        <br>
-        <a href="/blog_mem/{{ i.id }}/">Подробнее</a>    
-        <a href="/blog_mem/{{ i.id }}/update/">Изменить</a>
-        <a href="/blog_mem/{{ i.id }}/delete/">Удалить</a>
-    </li>
-{% endfor %}
-</ul>
+  <!-- ================= ФОРМА ПОИСКА ================= -->
+    <form action="{% url 'search' %}" method="GET" class="search-form">
+        <div class="search-wrapper">
+            <input
+                type="text"
+                name="q"
+                placeholder="Поиск по названию блога..."
+                class="search-input"
+                autocomplete="off"
+            >
+            <button type="submit" class="search-btn">🔍 Найти</button>
+        </div>
+    </form>
+
+
+<section class="blog-list-section">
+    <div class="blog-list-header">
+        <h1>Список Блогов Мемов</h1>
+        <a href="/create_blog/" class="btn-add">+ Добавить блог</a>
+    </div>
+
+    <div class="blog-grid">
+        {% for i in blog_list %}
+        <article class="blog-card">
+            <div class="blog-card-image">
+                <img src="{{ i.image.url }}" alt="{{ i.title }}">
+            </div>
+            <div class="blog-card-body">
+                <h2 class="blog-card-title">{{ i.title }}</h2>
+                <div class="blog-card-actions">
+                    <a href="/blog_mem/{{ i.id }}/" class="btn btn-view">Подробнее</a>
+                    <a href="/blog_mem/{{ i.id }}/update/" class="btn btn-edit">Изменить</a>
+                    <a href="/blog_mem/{{ i.id }}/delete/" class="btn btn-delete">Удалить</a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <p class="blog-empty">Пока нет ни одного блога. Добавьте первый!</p>
+        {% endfor %}
+    </div>
+
+
+    <!-- ================= ПАГИНАЦИЯ ================= -->
+    {% if blog_list.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Навигация по страницам">
+
+        <!-- Назад -->
+        {% if blog_list.has_previous %}
+            <a href="?page={{ blog_list.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
+               class="page-btn page-arrow">← Назад</a>
+        {% else %}
+            <span class="page-btn page-arrow disabled">← Назад</span>
+        {% endif %}
+
+        <!-- Номера страниц -->
+        {% for num in blog_list.paginator.page_range %}
+            {% if num == blog_list.number %}
+                <span class="page-btn active">{{ num }}</span>
+            {% elif num > blog_list.number|add:-3 and num < blog_list.number|add:3 %}
+                <a href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
+                   class="page-btn">{{ num }}</a>
+            {% elif num == 1 or num == blog_list.paginator.num_pages %}
+                <a href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
+                   class="page-btn">{{ num }}</a>
+            {% elif num == blog_list.number|add:-3 or num == blog_list.number|add:3 %}
+                <span class="page-dots">…</span>
+            {% endif %}
+        {% endfor %}
+
+        <!-- Вперёд -->
+        {% if blog_list.has_next %}
+            <a href="?page={{ blog_list.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
+               class="page-btn page-arrow">Вперёд →</a>
+        {% else %}
+            <span class="page-btn page-arrow disabled">Вперёд →</span>
+        {% endif %}
+
+    </nav>
+
+    <!-- Инфо о текущей странице -->
+    <p class="pagination-info">
+        Страница <strong>{{ blog_list.number }}</strong> из <strong>{{ blog_list.paginator.num_pages }}</strong>
+        (всего блогов: {{ blog_list.paginator.count }})
+    </p>
+    {% endif %}
+
+
+
+</section>
+
+{% include 'layouts/footer.html' %}

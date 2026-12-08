@@ -1,4 +1,17 @@
 from django.contrib import admin
-from blog.models import Blog
+from . import models
 
-admin.site.register(Blog)
+
+@admin.register(models.Blog)
+class BlogAdmin(admin.ModelAdmin):
+    exclude = ('views',)
+
+
+
+
+# from blog.models import Blog
+
+
+
+
+# admin.site.register(Blog)

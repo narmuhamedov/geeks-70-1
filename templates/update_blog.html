@@ -1,6 +1,18 @@
-<h1>Изменить блог - {{ blog_id.title }}</h1>
-<form  method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Изменить</button>
-</form>
+{% load static %}
+{% include 'layouts/header.html' %}
+<link rel="stylesheet" href="{% static 'css/blog_list.css' %}">
+
+<section class="blog-form-section">
+    <div class="blog-form-container">
+        <h1 class="form-title">Изменить блог</h1>
+        <p class="form-subtitle">Измените поля ниже, чтобы опубликовать новый мем-блог</p>
+
+        <form  method="POST" enctype="multipart/form-data" class="blog-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-submit">Изменить</button>
+        </form>
+    </div>
+</section>
+
+{% include 'layouts/footer.html' %}
