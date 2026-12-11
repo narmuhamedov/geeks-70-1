@@ -3,14 +3,14 @@ from . import views
 
 
 urlpatterns = [
-    path('hello_world/', views.hello_world_view, name='hello'),
-    path('about_me/', views.about_me_view, name='about'),   
-    path('', views.blog_mem_view, name='mem'),
-    path('blog_mem/<int:id>/', views.blog_mem_detail_view, name='blog_detail'),
-    path('blog_mem/<int:id>/update/', views.update_blog_view, name='update_blog'),
-    path('blog_mem/<int:id>/delete/', views.delete_blog_view, name='delete_blog'),
-    path('create_blog/', views.create_blog_view, name='create_blog'),
-    path('search/', views.search_view, name='search'),
+    path('hello_world/', views.HelloWorldView.as_view(), name='hello'),
+    path('about_me/', views.AboutMeView.as_view(), name='about'),   
+    path('', views.BlogMemView.as_view(), name='mem'),
+    path('blog_mem/<int:id>/', views.BlogMemDetailView.as_view(), name='blog_detail'),
+    path('blog_mem/<int:id>/update/', views.UpdateBlogView.as_view(), name='update_blog'),
+    path('blog_mem/<int:id>/delete/', views.DeleteBlogView.as_view(), name='delete_blog'),
+    path('create_blog/', views.CreateBlogView.as_view(), name='create_blog'),
+    path('search/', views.SearchView.as_view(), name='search'),
 ]
 
 

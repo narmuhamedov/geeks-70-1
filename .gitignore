@@ -1,0 +1,5 @@
+.env
+geeks.sqlite3
+media
+static
+venv

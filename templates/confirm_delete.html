@@ -1,0 +1,22 @@
+{% load static %}
+{% include 'layouts/header.html' %}
+<link rel="stylesheet" href="{% static 'css/blog_list.css' %}">
+
+<section class="blog-form-section">
+    <div class="blog-form-container">
+        <h1 class="form-title">Удалить блог</h1>
+        <p class="form-subtitle">Вы действительно хотите удалить - {{ blog_id.title }}</p>
+
+        <form  method="POST" enctype="multipart/form-data" class="blog-form">
+            {% csrf_token %}
+            <button type="submit" class="btn-submit">Удалить</button>
+        </form>
+    </div>
+
+      <div class="detail-back">
+            <a href="{% url 'mem' %}" class="btn-back">← Назад к списку</a>
+      </div>
+
+</section>
+
+{% include 'layouts/footer.html' %}

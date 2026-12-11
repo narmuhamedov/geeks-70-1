@@ -1,7 +1,7 @@
 <h1>Мой личный кабинет</h1>
 
 <ul>
-   <form action="/logout/">
+   <form action="{% url 'logout' %}" method="POST">
         {% csrf_token %}
         <button type="submit">Выйти</button>
    </form>
